@@ -1,0 +1,657 @@
+add(a, b) {
+    output: a + b;
+}
+
+subtract(a, b) {
+    output: a - b;
+}
+
+multiply(a, b) {
+    output: a * b;
+}
+
+divide(a, b) {
+    if (b == 0) then
+        output: print("Error: Cannot divide by zero");
+    else
+        output: a / b;
+}
+
+modulo(a, b) {
+    if (b == 0) then
+        output: print("Error: Cannot find modulo with zero");
+    else
+        output: a % b;
+}
+
+power(base, exponent) {
+    assume result as 1;
+    iterate from i = 1 to exponent
+        result = result * base;
+    output: result;
+}
+
+square(num) {
+    output: num * num;
+}
+
+cube(num) {
+    output: num * num * num;
+}
+
+
+factorial(n) {
+    if (n < 0) then
+        output: print("Error: Factorial is not defined for negative numbers");
+
+    assume result as 1;
+    assume i as 2;
+    iterate from i to n
+        result = result * i;
+    
+    output: result;
+}
+
+
+
+
+
+gcd(a, b) {
+    while (b != 0) do
+        assume temp as b;
+        b = a % b;
+        a = temp;
+
+    output: a;
+}
+
+// string function easy lang
+
+length(s) {
+    assume count as 0;
+    
+    assume char as first character of s;
+    while (char is not empty) do
+        count = count + 1;
+        char = next character in s;
+
+    output: count;
+}
+
+toUpperCase(s) {
+    assume newString as empty;
+    assume char as first character of s;
+
+    while (char is not empty) do
+        if (char is between 'a' and 'z') then
+            char = char - ('a' - 'A');
+        
+        add char to newString;
+        char = next character in s;
+
+    output: newString;
+}
+
+toLowerCase(s) {
+    assume newString as empty;
+    assume char as first character of s;
+
+    while (char is not empty) do
+        if (char is between 'A' and 'Z') then
+            char = char + ('a' - 'A');
+        
+        add char to newString;
+        char = next character in s;
+
+    output: newString;
+}
+
+reverseString(s) {
+    assume reversed as empty;
+    assume length as 0;
+
+    assume char as first character of s;
+    while (char is not empty) do
+        length = length + 1;
+        char = next character in s;
+
+    while (length > 0) do
+        assume char as last character of s;
+        add char to reversed;
+        remove last character from s;
+        length = length - 1;
+
+    output: reversed;
+}
+
+concat(s1, s2) {
+    assume newString as s1;
+    assume char as first character of s2;
+
+    while (char is not empty) do
+        add char to newString;
+        char = next character in s2;
+
+    output: newString;
+}
+
+charAt(s, position) {
+    assume count as 0;
+    assume char as first character of s;
+
+    while (char is not empty and count is not position) do
+        count = count + 1;
+        char = next character in s;
+
+    if (count is position) then
+        output: char;
+    else
+        output: print("Error: Position out of range");
+}
+
+substring(s, start, len) {
+    assume count as 0;
+    assume newString as empty;
+    assume char as first character of s;
+
+    while (char is not empty) do
+        if (count is between start and (start + len)) then
+            add char to newString;
+        count = count + 1;
+        char = next character in s;
+
+    output: newString;
+}
+
+replace(s, oldChar, newChar) {
+    assume newString as empty;
+    assume char as first character of s;
+
+    while (char is not empty) do
+        if (char is oldChar) then
+            char = newChar;
+        
+        add char to newString;
+        char = next character in s;
+
+    output: newString;
+}
+
+startsWith(s, prefix) {
+    assume match as true;
+    assume charS as first character of s;
+    assume charP as first character of prefix;
+
+    while (charP is not empty) do
+        if (charS is empty or charS is not charP) then
+            match = false;
+
+        charS = next character in s;
+        charP = next character in prefix;
+
+    output: match;
+}
+
+endsWith(s, suffix) {
+    assume s_length as 0;
+    assume suffix_length as 0;
+
+    assume char as first character of s;
+    while (char is not empty) do
+        s_length = s_length + 1;
+        char = next character in s;
+
+    assume char as first character of suffix;
+    while (char is not empty) do
+        suffix_length = suffix_length + 1;
+        char = next character in suffix;
+
+    if (suffix_length > s_length) then
+        output: false;
+
+    assume start as s_length - suffix_length;
+    assume match as true;
+    assume count as 0;
+    
+    assume charS as first character of s;
+    assume charP as first character of suffix;
+
+    while (charS is not empty and count is not start) do
+        count = count + 1;
+        charS = next character in s;
+
+    while (charP is not empty) do
+        if (charS is empty or charS is not charP) then
+            match = false;
+        charS = next character in s;
+        charP = next character in suffix;
+
+    output: match;
+}
+
+
+
+// array 
+
+arrayLength(arr) {
+    assume count as 0;
+    
+    assume element as first value of arr;
+    while (element is not empty) do
+        count = count + 1;
+        element = next value in arr;
+
+    output: count;
+}
+
+getElement(arr, position) {
+    assume count as 0;
+    assume element as first value of arr;
+
+    while (element is not empty and count is not position) do
+        count = count + 1;
+        element = next value in arr;
+
+    if (count is position) then
+        output: element;
+    else
+        output: print("Error: Position out of range");
+}
+
+setElement(arr, position, value) {
+    assume count as 0;
+    assume element as first value of arr;
+
+    while (element is not empty and count is not position) do
+        count = count + 1;
+        element = next value in arr;
+
+    if (count is position) then
+        replace element in arr with value;
+    else
+        output: print("Error: Position out of range");
+}
+
+reverseArray(arr) {
+    assume reversed as empty list;
+    assume length as 0;
+
+    assume element as first value of arr;
+    while (element is not empty) do
+        length = length + 1;
+        element = next value in arr;
+
+    while (length > 0) do
+        assume element as last value of arr;
+        add element to reversed;
+        remove last value from arr;
+        length = length - 1;
+
+    output: reversed;
+}
+
+sumArray(arr) {
+    assume sum as 0;
+    assume element as first value of arr;
+
+    while (element is not empty) do
+        sum = sum + element;
+        element = next value in arr;
+
+    output: sum;
+}
+
+findMax(arr) {
+    assume max as first value of arr;
+    assume element as next value in arr;
+
+    while (element is not empty) do
+        if (element > max) then
+            max = element;
+        element = next value in arr;
+
+    output: max;
+}
+
+findMin(arr) {
+    assume min as first value of arr;
+    assume element as next value in arr;
+
+    while (element is not empty) do
+        if (element < min) then
+            min = element;
+        element = next value in arr;
+
+    output: min;
+}
+
+sortArray(arr) {
+    assume sorted as false;
+
+    while (sorted is false) do
+        assume sorted as true;
+        assume element as first value of arr;
+        assume nextElement as next value in arr;
+
+        while (nextElement is not empty) do
+            if (element > nextElement) then
+                swap element and nextElement;
+                sorted = false;
+            element = nextElement;
+            nextElement = next value in arr;
+
+    output: arr;
+}
+
+contains(arr, value) {
+    assume element as first value of arr;
+
+    while (element is not empty) do
+        if (element is value) then
+            output: true;
+        element = next value in arr;
+
+    output: false;
+}
+
+indexOf(arr, value) {
+    assume count as 0;
+    assume element as first value of arr;
+
+    while (element is not empty) do
+        if (element is value) then
+            output: count;
+        count = count + 1;
+        element = next value in arr;
+
+    output: -1;
+}
+
+
+
+isEven(num) {
+    assume half as num / 2;
+    assume doubled as half * 2;
+
+    if (doubled is num) then
+        output: true;
+    else
+        output: false;
+}
+
+isOdd(num) {
+    assume half as num / 2;
+    assume doubled as half * 2;
+
+    if (doubled is num) then
+        output: false;
+    else
+        output: true;
+}
+
+isPrime(num) {
+    if (num < 2) then
+        output: false;
+
+    assume divisor as 2;
+    assume isPrime as true;
+
+    while (divisor * divisor <= num and isPrime is true) do
+        assume quotient as num / divisor;
+        assume multipliedBack as quotient * divisor;
+
+        if (multipliedBack is num) then
+            isPrime = false;
+        else
+            divisor = divisor + 1;
+
+    output: isPrime;
+}
+
+
+isPalindrome(num) {
+    assume original as num;
+    assume reversed as 0;
+    
+    while (num > 0) do
+        assume lastDigit as num - (num / 10) * 10;
+        reversed = reversed * 10 + lastDigit;
+        num = num / 10;
+
+    if (reversed is original) then
+        output: true;
+    else
+        output: false;
+}
+
+isAnagram(str1, str2) {
+    assume length1 as 0;
+    assume length2 as 0;
+    
+    assume char1 as first value of str1;
+    while (char1 is not empty) do
+        length1 = length1 + 1;
+        char1 = next value in str1;
+
+    assume char2 as first value of str2;
+    while (char2 is not empty) do
+        length2 = length2 + 1;
+        char2 = next value in str2;
+
+    if (length1 is not length2) then
+        output: false;
+
+    assume str1_copy as str1;
+    
+    assume charA as first value of str1;
+    while (charA is not empty) do
+        assume found as false;
+        
+        assume charB as first value of str2;
+        while (charB is not empty) do
+            if (charA is charB) then
+                remove charB from str2;
+                found = true;
+                break;
+            charB = next value in str2;
+        
+        if (found is false) then
+            output: false;
+        
+        charA = next value in str1_copy;
+
+    output: true;
+}
+
+
+// Bitwise operations
+
+andOperation(a, b) {
+    assume result as 0;
+    assume placeValue as 1;
+
+    while (a > 0 or b > 0) do
+        assume lastBitA as a - (a / 2) * 2;
+        assume lastBitB as b - (b / 2) * 2;
+
+        if (lastBitA is 1 and lastBitB is 1) then
+            result = result + placeValue;
+
+        a = a / 2;
+        b = b / 2;
+        placeValue = placeValue * 2;
+
+    output: result;
+}
+
+orOperation(a, b) {
+    assume result as 0;
+    assume placeValue as 1;
+
+    while (a > 0 or b > 0) do
+        assume lastBitA as a - (a / 2) * 2;
+        assume lastBitB as b - (b / 2) * 2;
+
+        if (lastBitA is 1 or lastBitB is 1) then
+            result = result + placeValue;
+
+        a = a / 2;
+        b = b / 2;
+        placeValue = placeValue * 2;
+
+    output: result;
+}
+
+notOperation(a) {
+    assume result as 0;
+    assume placeValue as 1;
+
+    while (a > 0) do
+        assume lastBit as a - (a / 2) * 2;
+
+        if (lastBit is 0) then
+            result = result + placeValue;
+
+        a = a / 2;
+        placeValue = placeValue * 2;
+
+    output: result;
+}
+
+xorOperation(a, b) {
+    assume result as 0;
+    assume placeValue as 1;
+
+    while (a > 0 or b > 0) do
+        assume lastBitA as a - (a / 2) * 2;
+        assume lastBitB as b - (b / 2) * 2;
+
+        if (lastBitA is not lastBitB) then
+            result = result + placeValue;
+
+        a = a / 2;
+        b = b / 2;
+        placeValue = placeValue * 2;
+
+    output: result;
+}
+
+greaterThan(a, b) {
+    if (a - b > 0) then
+        output: true;
+    else
+        output: false;
+}
+
+lessThan(a, b) {
+    if (b - a > 0) then
+        output: true;
+    else
+        output: false;
+}
+
+
+
+// Conversions and special functions
+
+decimalToBinary(n) {
+    assume result as 0;
+    assume placeValue as 1;
+
+    while (n > 0) do
+        assume remainder as n - (n / 2) * 2;
+        result = result + remainder * placeValue;
+        n = n / 2;
+        placeValue = placeValue * 10;
+
+    output: result;
+}
+
+fibonacci(n) {
+    if (n is 0) then
+        output: 0;
+    if (n is 1) then
+        output: 1;
+    
+    assume first as 0;
+    assume second as 1;
+    assume next as 0;
+    
+    assume count as 2;
+    while (count is not n + 1) do
+        next = first + second;
+        first = second;
+        second = next;
+        count = count + 1;
+    
+    output: next;
+}
+
+solveQuadratic(a, b, c) {
+    assume discriminant as b * b - 4 * a * c;
+    
+    if (discriminant < 0) then
+        output: "No Real Solutions";
+    
+    assume sqrtD as 0;
+    assume temp as discriminant;
+    
+    while (temp * temp > discriminant) do
+        temp = temp / 2;
+    
+    sqrtD = temp;
+    
+    assume root1 as (-b + sqrtD) / (2 * a);
+    assume root2 as (-b - sqrtD) / (2 * a);
+    
+    output: root1, root2;
+}
+
+calculateDeterminant(a, b, c, d) {
+    output: (a * d) - (b * c);
+}
+
+loopStatement(n) {
+    assume count as 1;
+    while (count is not n + 1) do
+        output: "Iteration " + count;
+        count = count + 1;
+}
+
+// Control flow statements
+
+ifElseStatement(num) {
+    if (num is greater than 0) then
+        output: "Positive";
+    
+    else if (num is less than 0) then
+        output: "Negative";
+
+    else
+        output: "Zero";
+}
+
+loops(n) {
+    output: "For loop:";
+    
+    assume count as 0;
+    while (count is not n) do
+        output: count;
+        count = count + 1;
+
+    output: "While loop:";
+    
+    assume count2 as 0;
+    while (count2 is less than n) do
+        output: count2;
+        count2 = count2 + 1;
+
+    output: "Do-while loop:";
+    
+    assume count3 as 0;
+    do
+        output: count3;
+        count3 = count3 + 1;
+    while (count3 is less than n);
+}
+

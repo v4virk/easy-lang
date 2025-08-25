@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Compiler IDE</title>
+    <link rel="stylesheet" href="compiler.css">
+    <style>
+        /* Additional style for manual button */
+        .manual-button {
+            background-color: #2196F3;
+            color: white;
+            font-weight: bold;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .manual-button:hover {
+            background-color: #0b7dda;
+        }
+
+        /* Style for manual panel */
+        #manual-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 30%;
+            height: 100%;
+            background-color: #f8f8f8;
+            border-left: 1px solid #ddd;
+            box-shadow: -4px 0 8px rgba(0,0,0,0.2);
+            z-index: 10;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .manual-content {
+            padding: 20px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            line-height: 1.5;
+        }
+
+        .close-manual {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .close-manual:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">EASY LANG</div>
+    
+    <div class="main-container">
+        <!-- Left panel -->
+        <div class="panel">
+            <div class="panel-header">Code Editor</div>
+            <div class="editor-container">
+                <textarea id="code-editor" class="code-editor" placeholder="#function_definition
+factorial(n) {
+    if (n < 0) then
+        output: print(&quot;Error: Factorial is not defined for negative numbers&quot;);
+    assume result as 1;
+    assume i as 2;
+    iterate from i to n
+        result = result * i;
+    output: result;
+}
+
+#function_implementation
+factorial(10)"></textarea>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-header">Output</div>
+            <div id="output-display" class="output-display">Program output will be displayed here...</div>
+        </div>
+    </div>
+    
+    <!-- Controls -->
+    <div class="button-panel">
+        <button id="run-button" class="button run-button" onclick="console.log('Run clicked')">Run Code</button>
+        <button id="clear-button" class="button clear-button" onclick="console.log('Clear clicked')">Clear Code</button>
+        <button id="clear-output-button" class="button clear-output-button" onclick="console.log('Clear Output clicked')">Clear Output</button>
+        <button id="manual-button" class="button manual-button" onclick="console.log('Manual clicked')">Manual</button>
+    </div>
+
+    <!-- Manual panel -->
+    <div id="manual-panel">
+        <span class="close-manual" onclick="document.getElementById('manual-panel').style.display = 'none'">×</span>
+        <h2>Function Manual</h2>
+        <div id="manual-content" class="manual-content"></div>
+    </div>
+
+    <script src="compiler.js"></script>
+</body>
+</html>
